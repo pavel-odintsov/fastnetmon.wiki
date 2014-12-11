@@ -1,4 +1,5 @@
 Non ZC:
+```bash
   1  [|||||||||||||||||||||                                    33.1%]     Tasks: 25, 7 thr; 3 running
   2  [|                                                         0.7%]     Load average: 0.05 0.09 0.07 
   3  [                                                          0.0%]     Uptime: 18 days, 03:43:40
@@ -9,6 +10,7 @@ Non ZC:
   PID USER      PRI  NI  VIRT   RES   SHR S CPU% MEM%   TIME+  Command
 57623 root       20   0  209M  8892  3624 S 35.0  0.0  0:03.57 ./fastnetmon
 57627 root       20   0  209M  8892  3624 R 34.0  0.0  0:03.50 ./fastnetmon
+```
 
 ```bash
 Events: 7K cycles
@@ -36,6 +38,7 @@ Events: 7K cycles
 ```
 
 ZC mode:
+```bash
   1  [||||||||||||||||||||||||||||||||||||||||                 62.9%]     Tasks: 25, 7 thr; 2 running
   2  [|                                                         0.7%]     Load average: 0.03 0.08 0.07 
   3  [                                                          0.0%]     Uptime: 18 days, 03:44:10
@@ -46,6 +49,7 @@ ZC mode:
   PID USER      PRI  NI  VIRT   RES   SHR S CPU% MEM%   TIME+  Command
 57640 root       20   0  159M  9848  4940 S 54.0  0.0  0:05.27 ./fastnetmon
 57644 root       20   0  159M  9848  4940 R 54.0  0.0  0:05.17 ./fastnetmon
+```
 
 ```bash
 Events: 39K cycles
