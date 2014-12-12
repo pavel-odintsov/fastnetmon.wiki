@@ -107,3 +107,18 @@ Events: 7K cycles
 58496 root       20   0  210M 17108  3656 S 100.  0.1  0:48.35 ./fastnetmon
 58500 root       20   0  210M 17108  3656 R 98.0  0.1  0:47.68 ./fastnetmon
 ```
+
+1+ MPPS with ZC with disabled connection tracking:
+```bash
+
+  1  [|||||||||||||||||||||||||||||||||||||||                     59.2%]     Tasks: 25, 7 thr; 2 running
+  2  [                                                             0.0%]     Load average: 0.59 0.35 0.22 
+  3  [                                                             0.0%]     Uptime: 18 days, 20:09:20
+  4  [                                                             0.0%]
+  Mem[|||||||||||||||                                      2593/32207MB]
+  Swp[                                                         0/8190MB]
+
+  PID USER      PRI  NI  VIRT   RES   SHR S CPU% MEM%   TIME+  Command
+58699 root       20   0  206M  4948  3612 R 58.0  0.0  1:39.98 build/fastnetmon
+58695 root       20   0  206M  4948  3612 S 57.0  0.0  1:40.01 build/fastnetmon
+```
