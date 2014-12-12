@@ -93,3 +93,17 @@ Events: 7K cycles
   1.14%  [kernel]          [k] tcp_v4_send_reset
   1.13%  [ixgbe]           [k] ixgbe_alloc_rx_buffers
 ```
+
+1MPPS with ZC:
+```bash
+  1  [||||||||||||||||||||||||||||||||||||||||||||||||||||||||99.3%]     Tasks: 25, 7 thr; 2 running
+  2  [||                                                       2.0%]     Load average: 0.48 0.14 0.08 
+  3  [                                                         0.0%]     Uptime: 18 days, 19:47:05
+  4  [                                                         0.0%]
+  Mem[||||||||||||||                                   2604/32207MB]
+  Swp[                                                     0/8190MB]
+
+  PID USER      PRI  NI  VIRT   RES   SHR S CPU% MEM%   TIME+  Command
+58496 root       20   0  210M 17108  3656 S 100.  0.1  0:48.35 ./fastnetmon
+58500 root       20   0  210M 17108  3656 R 98.0  0.1  0:47.68 ./fastnetmon
+```
