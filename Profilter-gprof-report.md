@@ -1,3 +1,4 @@
+```bash
 gprof fastnetmon |cat 
 Flat profile:
 
@@ -1280,3 +1281,4 @@ Index by function name
  [103] boost::detail::shared_count::shared_count<boost::detail::thread_data<void (*)()> >(boost::detail::thread_data<void (*)()>*) [197] log4cpp::CategoryStream& log4cpp::CategoryStream::operator<< <std::string>(std::string const&) [9] patricia_search_best
  [159] boost::detail::shared_count::shared_count<boost::exception_detail::clone_impl<boost::exception_detail::bad_alloc_> >(boost::exception_detail::clone_impl<boost::exception_detail::bad_alloc_>*) [100] log4cpp::CategoryStream& log4cpp::CategoryStream::operator<< <unsigned int>(unsigned int const&) [5] patricia_search_best2
  [160] boost::detail::shared_count::shared_count<boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_> >(boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_>*) [198] log4cpp::CategoryStream& log4cpp::CategoryStream::operator<< <unsigned long>(unsigned long const&)
+```
