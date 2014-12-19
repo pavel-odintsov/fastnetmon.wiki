@@ -36,6 +36,6 @@ KiB Swap:  8387580 total,        0 used,  8387580 free,   313240 cached
 21256 root      20   0  314m 5288 3376 S 323.7  0.0   1:37.27 fastnetmon    
 ```
 
-os: Debian 7 Wheezy
-gcc version 4.7.2
-clang version 3.0-6.2 
+- os: Debian 7 Wheezy
+- gcc version 4.7.2
+- clang version 3.0-6.2 
