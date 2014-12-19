@@ -1282,3 +1282,45 @@ Index by function name
  [159] boost::detail::shared_count::shared_count<boost::exception_detail::clone_impl<boost::exception_detail::bad_alloc_> >(boost::exception_detail::clone_impl<boost::exception_detail::bad_alloc_>*) [100] log4cpp::CategoryStream& log4cpp::CategoryStream::operator<< <unsigned int>(unsigned int const&) [5] patricia_search_best2
  [160] boost::detail::shared_count::shared_count<boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_> >(boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_>*) [198] log4cpp::CategoryStream& log4cpp::CategoryStream::operator<< <unsigned long>(unsigned long const&)
 ```
+
+perf top:
+```bash
+Events: 197K cycles
+ 45.78%  fastnetmon           [.] process_packet(simple_packet&)
+  8.51%  libpfring.so         [.] ixgbe_recv_burst
+  8.45%  fastnetmon           [.] patricia_search_best2
+  7.71%  fastnetmon           [.] zc_packet_consumer_thread(void*)
+  5.60%  [vdso]               [.] 0x7fff8a7fd70c
+  5.28%  libpfring.so         [.] pfring_parse_pkt
+  4.91%  libpfring.so         [.] __pfring_zc_spsc_send_pkt
+  3.52%  fastnetmon           [.] parse_packet_pf_ring(pfring_pkthdr const*, unsigned char const*, unsigned char const*)
+  2.87%  libpfring.so         [.] __pfring_zc_balancer_worker_thread_bursts
+  2.17%  libc-2.13.so         [.] __memcmp_sse4_1
+  1.40%  fastnetmon           [.] get_packet_direction(unsigned int, unsigned int, unsigned long&)
+  1.07%  fastnetmon           [.] comp_with_mask
+  0.82%  libpfring.so         [.] __pfring_zc_spsc_recv_pkt
+  0.54%  fastnetmon           [.] std::_Rb_tree<unsigned long, std::pair<unsigned long const, std::vector<map_element, std::allocator<map_ele
+  0.27%  libpfring.so         [.] pfring_zc_pkt_buff_data
+  0.27%  libc-2.13.so         [.] __gettimeofday
+  0.21%  fastnetmon           [.] rr_distribution_func(pfring_zc_pkt_buff*, void*, void*)
+  0.18%  libpfring.so         [.] pfring_zc_recv_pkt
+  0.13%  fastnetmon           [.] memcmp@plt
+  0.06%  libpfring.so         [.] gettimeofday@plt
+  0.05%  libc-2.13.so         [.] __libc_enable_asynccancel
+  0.03%  libc-2.13.so         [.] __GI___libc_nanosleep
+  0.02%  libc-2.13.so         [.] time
+  0.02%  [ixgbe]              [.] 0x5f1ed407
+  0.02%  libc-2.13.so         [.] usleep
+  0.01%  libpfring.so         [.] ixgbe_82599_init
+  0.01%  libc-2.13.so         [.] __libc_disable_asynccancel
+  0.01%  libpfring.so         [.] __pfring_zc_spsc_sync_queue
+  0.01%  perf_3.2             [.] dso__find_symbol
+  0.01%  perf_3.2             [.] 0x221eb
+  0.00%  libslang.so.2.2.4    [.] 0x9b5d4
+  0.00%  libpfring.so         [.] usleep@plt
+  0.00%  perf_3.2             [.] eprintf
+  0.00%  perf_3.2             [.] maps__find
+  0.00%  perf_3.2             [.] __hists__add_entry
+  0.00%  perf_3.2             [.] perf_event__preprocess_sample
+  0.00%  perf_3.2             [.] perf_event__parse_sample
+```
