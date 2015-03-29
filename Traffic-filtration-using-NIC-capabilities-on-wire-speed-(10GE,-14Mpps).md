@@ -2,7 +2,7 @@
 
 This topic about NIC hardware filtration is very rarely covered but it's very useful. 
 
-Well, for this challenge you need modern 10GE NIC (for example, you could use Intel 520, Intel 540, Intel XL710 or any NIC on chipset Intel 82599). I will use ixgbe driver and 82599 NIC. 
+Well, for this challenge you need modern 10GE NIC (for example, you could use Intel 520, Intel 540, Intel XL710 or any NIC on chipset Intel 82599). I will use NIC with Intel 82599 chipset with ixgbe driver. 
 
 First of all, you need use Intel drivers from [SourceForge](https://sourceforge.net/projects/e1000/files/) instead of drivers bundled to your distribution. Because bundled driver is little functional.
 
