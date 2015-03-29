@@ -2,9 +2,9 @@
 
 This topic about NIC hardware filtration is very rarely covered but it's very useful. 
 
-Well, for this challenge you need modern 10GE NIC (for example, you could use Intel 520, Intel 540, Intel XL710 or any NIC on chipset Intel 82599). I will use NIC with Intel 82599 chipset with ixgbe driver. 
+Well, for this challenge you should buy modern 10GE NIC (for example, you could use Intel 520, Intel 540, Intel XL710 or any NIC on chipset Intel 82599). I will use NIC with Intel 82599 chipset with ixgbe driver. 
 
-First of all, you need use Intel drivers from [SourceForge](https://sourceforge.net/projects/e1000/files/) instead of drivers bundled to your distribution. Because bundled driver is little functional.
+First of all, you should use Intel drivers from [SourceForge](https://sourceforge.net/projects/e1000/files/) instead of drivers bundled with your Linux distribution. Because bundled driver is very little functional.
 
 We will use ethtool for NIC capabilities management, please install it.
 
@@ -12,13 +12,12 @@ Lets go!
 
 We need tune NIC driver and enable hardware filtration capability.
 
-Open driver configuration:
+Open driver configuration file:
 ```bash
 vim /etc/modprobe.d/ixgbe.conf
-
 ```
 
-And put there:
+And put following text there:
 ```bash
 FdirPballoc=3,3,3,3
 ```
@@ -30,11 +29,12 @@ modprobe ixgbe
 ifconfig 11.22.33.44. eth4
 ```
 
-Why we set FdirPballoc to 3? Thats why we can select number of hardware filtering rules and we will select option with maximum number of rules: 
+Why we set FdirPballoc to 3? Thats why we can select number of hardware filtering rules and we selected option with maximum number of rules: 
+```bash
 1 = 8k hash filters or 2k perfect filters
 2 = 16k hash filters or 4k perfect filters
 3 = 32k hash filters or 8k perfect filters (array of int)
-
+```
 
 Look at dmesg and check number of rules in debug messages: 
 ```bash
@@ -43,19 +43,12 @@ dmesg|grep 'Flow Director'
 [45847.024874] ixgbe: 0000:0a:00.0: ixgbe_check_options: Flow Director will be allocated 256kB of packet buffer
 ```
 
-Enable NIC hardware rules in runtime:
+Enable NIC hardware filtration support in runtime:
 ```bash
 ethtool -K eth4 ntuple on
 ```
 
-Lets check list of hardware filtering rules:
-```bash
-ethtool --show-ntuple eth4
-4 RX rings available
-Total 0 rules
-```
-
-Because many distros has outdated ethtool man pages I will provide most important for traffic filtration part here:
+Because many distros has outdated ethtool man pages I provided most important for traffic filtration part here:
 ```bash
 ethtool --help:
         ethtool -N|-U|--config-nfc|--config-ntuple DEVNAME    Configure Rx network flow classification options or rules
@@ -79,7 +72,7 @@ ethtool --help:
         delete %d
 ```
 
-For testing purposes I started DDoS attack with trafgen tool with power 8Million packets per second (but this approach can mitigate attacks up to 14MPPS without any issues):
+For testing purposes I started DDoS attack with trafgen tool with power 8 Million packets per second (but this approach can mitigate attacks up to 14MPPS with a charm):
 ```bash
 12:45:19.050037 IP 10.10.10.100.41356 > 10.10.10.200.61598: UDP, length 18
 12:45:19.050045 IP 10.10.10.100.9967 > 10.10.10.200.24210: UDP, length 18
@@ -96,10 +89,10 @@ For testing purposes I started DDoS attack with trafgen tool with power 8Million
 
 Look at server load. It's very sad picture :( Our server completely overloaded.
 ```bash
-%Cpu(s):  0.0 us,  0.0 sy,  0.0 ni, 75.0 id,  0.0 wa,  0.0 hi, 75.0 si,  0.0 st
+%Cpu(s):  0.0 us,  0.0 sy,  0.0 ni, 25.0 id,  0.0 wa,  0.0 hi, 75.0 si,  0.0 st
 ```
 
-We will try to build traffic filter agains this attack (action "-1" means traffic drop):
+Let's try to build traffic filter against this attack (action "-1" means traffic drop):
 ```bash
 ethtool --config-ntuple eth4 flow-type udp4 src-ip 10.10.10.100 m 255.255.255.0 action -1
 ```
@@ -133,6 +126,8 @@ Look at top and check server load:
 %Cpu(s):  0.0 us,  0.0 sy,  0.0 ni,100.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
 ```
 
+Looks very nice! Isn't it?
+
 How we can check how much packets rejected with this filter rule:
 ```bash
 ethtool -S eth4 |grep fdir
@@ -141,5 +136,7 @@ ethtool -S eth4 |grep fdir
      fdir_overflow: 0
 ```
 
-As you can see, it's very fast and straightforward way to mitigate attacks on channel overflow. You can block DNS/SNMP/CHARGEN traffic amplification attacks with this approach. But you should keep in mind restriction of this approach. Because we can filter traffic only by protocols, ports and specific IP's. IF you need filtration by TCP flags or by packet length you should implement complete firewall. For example, you could try [netmap-ipfw](http://www.stableit.ru/2015/03/linux-netmap-ipfw.html)
+As you can see, it's very fast and straightforward way to mitigate attacks directed on channel overflow. 
+
+You can block DNS/SNMP/CHARGEN traffic amplification attacks with this approach. But you should keep in mind restriction of this approach. We can filter traffic only by protocols, ports and specific IP's. If you need filtration by TCP flags or by packet length you should implement complete firewall. For example, you could try [netmap-ipfw](http://www.stableit.ru/2015/03/linux-netmap-ipfw.html)
 
