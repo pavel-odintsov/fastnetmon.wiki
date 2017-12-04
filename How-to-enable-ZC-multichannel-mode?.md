@@ -1,1 +1,0 @@
-Change this line insmod ./ixgbe.ko MQ=1,1,1,1 RSS=16,16,16,16 in load_driver.sh.
