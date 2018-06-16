@@ -22,7 +22,7 @@ make
 mkdir /opt/libbpf
 cp libbpf.so libbpf.a /opt/libbpf
 mkdir -p /opt/libbpf/include/bpf
-cp bpf.h /opt/libbpf/include/bpf
+cp bpf.h libbpf.h /opt/libbpf/include/bpf
 ```
 
 Build service library which we use for examples:
