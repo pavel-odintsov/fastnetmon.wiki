@@ -41,7 +41,7 @@ gcc xdpsock_user.c -o xdpsock_user -lpthread -L/opt/libbpf -lbpf -lelf  -I/opt/l
 
 Build BPF tool (keep your mind sane! Build command has huge number of tricky things, I copy'n'pasted it from official examples):
 ```
-clang -c  xdpsock_kern.c  -I/usr/src/linux-headers-4.17.0-rc7-xdp-real-75d4e7+/include -I/root/bpf-next/tools/testing/selftests/bpf -D__KERNEL__ -D__BPF_TRACING__ -Wno-unused-value -Wno-pointer-sign  -Wno-compare-distinct-pointer-types -Wno-gnu-variable-sized-type-not-at-end -Wno-address-of-packed-member -Wno-tautological-compare   -Wno-unknown-warning-option  -O2 -emit-llvm -c -o -| llc -march=bpf -filetype=obj  -o xdpsock_user_kern.o
+clang -c  xdpsock_kern.c  -I/root/bpf-next/include -I/root/bpf-next/tools/testing/selftests/bpf -D__KERNEL__ -D__BPF_TRACING__ -Wno-unused-value -Wno-pointer-sign  -Wno-compare-distinct-pointer-types -Wno-gnu-variable-sized-type-not-at-end -Wno-address-of-packed-member -Wno-tautological-compare   -Wno-unknown-warning-option  -O2 -emit-llvm -c -o -| llc -march=bpf -filetype=obj  -o xdpsock_user_kern.o
 ```
 
 Also, you must change this structure, first 16 bytes should specify ethernet addresses (MAC destination / MAC source):
