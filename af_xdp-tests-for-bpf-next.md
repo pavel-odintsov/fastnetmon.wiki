@@ -30,6 +30,7 @@ I use this unpretty way for fixing compilation errors because I can't use includ
 ```
 cp ~/bpf-next/include/uapi/linux/if_xdp.h /usr/include/linux/if_xdp.h
 cp ~/bpf-next/include/uapi/linux/if_link.h /usr/include/linux/if_link.h
+cp  ~/bpf-next/include/uapi/linux/bpf.h  /usr/include/linux/bpf.h
 ```
 
 And finally build main example for AF_XDP from developers:
