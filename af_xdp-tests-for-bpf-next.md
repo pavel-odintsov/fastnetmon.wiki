@@ -4,6 +4,7 @@ In this guide I will build example AF_XDP application without using any bundled 
 
 We need compilers:
 ```
+sudo apt-get update 
 sudo apt-get install -y clang gcc make
 ```
 
