@@ -25,26 +25,6 @@ mkdir -p /opt/libbpf/include/bpf
 cp bpf.h libbpf.h /opt/libbpf/include/bpf
 ```
 
-Build service library which we use for examples:
-```
-cd /root/bpf-next/samples/bpf
-gcc -c bpf_load.c -I/root/bpf-next/tools/include -I/root/bpf-next/tools/perf -I/usr/src/linux-headers-4.17.0-rc7-xdp-real-75d4e7+/include/uapi -I/opt/libbpf/include -o bpf_load.o
-```
-
-We should use includes from new kernel (/usr/src/linux-headers-4.17.0-rc7-xdp-real-75d4e7+/include/uapi) because my standard ones does not have all definitions: 
-```
-bpf_load.c: In function ‘load_and_attach’:
-bpf_load.c:90:15: error: ‘BPF_PROG_TYPE_RAW_TRACEPOINT’ undeclared (first use in this function); did you mean ‘BPF_PROG_TYPE_TRACEPOINT’?
-   prog_type = BPF_PROG_TYPE_RAW_TRACEPOINT;
-               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
-               BPF_PROG_TYPE_TRACEPOINT
-bpf_load.c:90:15: note: each undeclared identifier is reported only once for each function it appears in
-bpf_load.c:104:15: error: ‘BPF_PROG_TYPE_SK_MSG’ undeclared (first use in this function); did you mean ‘BPF_PROG_TYPE_SK_SKB’?
-   prog_type = BPF_PROG_TYPE_SK_MSG;
-               ^~~~~~~~~~~~~~~~~~~
-```
-
-
 I use this unpretty way for fixing compilation errors because I can't use include from new kernel due to minor make-kpkg bug:
 ```
 cp /usr/src/linux-headers-4.17.0-rc7-xdp-real-75d4e7+/include/linux/if_xdp.h /usr/include/linux/
@@ -53,12 +33,12 @@ cp /usr/src/linux-headers-4.17.0-rc7-xdp-real-75d4e7+/include/linux/if_xdp.h /us
 And finally build main example for AF_XDP from developers:
 ```
 cd /root/bpf-next/samples/bpf
-gcc xdpsock_user.c bpf_load.o -o xdpsock_user -lpthread -L/opt/libbpf -lbpf -lelf  -I/opt/libbpf/include -I/root/bpf-next/tools/testing/selftests/bpf
+gcc xdpsock_user.c -o xdpsock_user -lpthread -L/opt/libbpf -lbpf -lelf  -I/opt/libbpf/include -I/root/bpf-next/tools/testing/selftests/bpf
 ```
 
 Build BPF tool (keep your mind sane! Build command has huge number of tricky things, I copy'n'pasted it from official examples):
 ```
-clang -c  xdpsock_kern.c   -I/usr/src/linux-headers-4.17.0-rc7-xdp-real-75d4e7+/include -I/root/bpf-next/tools/testing/selftests/bpf -D__KERNEL__ -D__BPF_TRACING__ -Wno-unused-value -Wno-pointer-sign  -Wno-compare-distinct-pointer-types -Wno-gnu-variable-sized-type-not-at-end -Wno-address-of-packed-member -Wno-tautological-compare   -Wno-unknown-warning-option  -O2 -emit-llvm -c -o -| llc -march=bpf -filetype=obj  -o xdpsock_user_kern.o
+clang -c  xdpsock_kern.c  -I/usr/src/linux-headers-4.17.0-rc7-xdp-real-75d4e7+/include -I/root/bpf-next/tools/testing/selftests/bpf -D__KERNEL__ -D__BPF_TRACING__ -Wno-unused-value -Wno-pointer-sign  -Wno-compare-distinct-pointer-types -Wno-gnu-variable-sized-type-not-at-end -Wno-address-of-packed-member -Wno-tautological-compare   -Wno-unknown-warning-option  -O2 -emit-llvm -c -o -| llc -march=bpf -filetype=obj  -o xdpsock_user_kern.o
 ```
 
 Also, you must change this structure, first 16 bytes should specify ethernet addresses (MAC destination / MAC source):
