@@ -28,7 +28,7 @@ cp bpf.h libbpf.h /opt/libbpf/include/bpf
 
 I use this unpretty way for fixing compilation errors because I can't use include from new kernel due to minor make-kpkg bug:
 ```
-cp /usr/src/linux-headers-4.17.0-rc7-xdp-real-75d4e7+/include/linux/if_xdp.h /usr/include/linux/
+cp ~/bpf-next/include/uapi/linux/if_xdp.h /usr/include/linux/
 ```
 
 And finally build main example for AF_XDP from developers:
