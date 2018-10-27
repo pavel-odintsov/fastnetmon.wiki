@@ -29,20 +29,20 @@ cp bpf.h libbpf.h /opt/libbpf/include/bpf
 
 I use this unpretty way for fixing compilation errors because I can't use include from new kernel due to minor make-kpkg bug:
 ```
-cp ~/bpf-next/include/uapi/linux/if_xdp.h /usr/include/linux/if_xdp.h
-cp ~/bpf-next/include/uapi/linux/if_link.h /usr/include/linux/if_link.h
-cp  ~/bpf-next/include/uapi/linux/bpf.h  /usr/include/linux/bpf.h
+cp ~/linux-4.19/include/uapi/linux/if_xdp.h /usr/include/linux/if_xdp.h
+cp ~/linux-4.19/include/uapi/linux/if_link.h /usr/include/linux/if_link.h
+cp  ~/linux-4.19/include/uapi/linux/bpf.h  /usr/include/linux/bpf.h
 ```
 
 And finally build main example for AF_XDP from developers:
 ```
-cd /root/bpf-next/samples/bpf
-gcc xdpsock_user.c -o xdpsock_user -lpthread -L/opt/libbpf -lbpf -lelf  -I/opt/libbpf/include -I/root/bpf-next/tools/testing/selftests/bpf
+cd /root/linux-4.19/samples/bpf
+gcc xdpsock_user.c -o xdpsock_user -lpthread -L/opt/libbpf -lbpf -lelf  -I/opt/libbpf/include -I/root/linux-4.19/tools/testing/selftests/bpf
 ```
 
 Build BPF tool (keep your mind sane! Build command has huge number of tricky things, I copy'n'pasted it from official examples):
 ```
-clang -c  xdpsock_kern.c  -I/root/bpf-next/include -I/root/bpf-next/tools/testing/selftests/bpf -D__KERNEL__ -D__BPF_TRACING__ -Wno-unused-value -Wno-pointer-sign  -Wno-compare-distinct-pointer-types -Wno-gnu-variable-sized-type-not-at-end -Wno-address-of-packed-member -Wno-tautological-compare   -Wno-unknown-warning-option  -O2 -emit-llvm -c -o -| llc -march=bpf -filetype=obj  -o xdpsock_user_kern.o
+clang -c  xdpsock_kern.c  -I/root/linux-4.19/include -I/root/linux-4.19/tools/testing/selftests/bpf -D__KERNEL__ -D__BPF_TRACING__ -Wno-unused-value -Wno-pointer-sign  -Wno-compare-distinct-pointer-types -Wno-gnu-variable-sized-type-not-at-end -Wno-address-of-packed-member -Wno-tautological-compare   -Wno-unknown-warning-option  -O2 -emit-llvm -c -o -| llc -march=bpf -filetype=obj  -o xdpsock_user_kern.o
 ```
 
 Also, you must change this structure, first 16 bytes should specify ethernet addresses (MAC destination / MAC source):
