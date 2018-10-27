@@ -1,4 +1,6 @@
-First of all, please build bpf-next kernel and install headers for bpf-next. AF_XDP isn't available in vanilla kernel.  I will use Ubuntu 18.04.
+First of all, please install 4.19 kernel for your Ubuntu machine this [way](http://ubuntuhandbook.org/index.php/2018/10/linux-kernel-4-19-released-install-ubuntu/)
+
+ I will use Ubuntu 18.04.
 
 In this guide I will build example AF_XDP application without using any bundled make files from kernel to get more understanding what's going on inside.
 
