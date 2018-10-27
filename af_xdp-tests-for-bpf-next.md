@@ -11,8 +11,9 @@ sudo apt-get install -y clang llvm gcc make
 Pull source code:
 ```
 cd
-git clone --depth 1 https://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf-next.git/
-cd bpf-next
+wget https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.19.tar.xz
+tar -xf linux-4.19.tar.xz
+cd linux-4.19
 ```
 
 Build bpf library:
