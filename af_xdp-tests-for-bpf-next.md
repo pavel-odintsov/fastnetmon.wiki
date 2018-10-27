@@ -19,7 +19,7 @@ cd linux-4.19
 Build bpf library:
 ```
 sudo apt-get install -y libelf-dev
-cd /root/bpf-next/tools/lib/bpf
+cd /root/linux-4.19/tools/lib/bpf
 make
 mkdir /opt/libbpf
 cp libbpf.so libbpf.a /opt/libbpf
