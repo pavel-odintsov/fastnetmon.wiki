@@ -1,1 +1,1 @@
-Welcome to the fastnetmon wiki!
+We're doing repository migration, some features may not work. 
