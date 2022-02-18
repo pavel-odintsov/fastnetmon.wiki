@@ -1,1 +1,1 @@
-We're doing repository migration, some features may not work. 
+Home page of Wiki.
