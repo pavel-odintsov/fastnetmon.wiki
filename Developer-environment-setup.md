@@ -35,6 +35,20 @@ dev_comm
 Example look: 
 ![Screenshot from 2024-07-10 19-56-51](https://github.com/pavel-odintsov/fastnetmon/assets/2744166/3166d58e-99d7-44da-956e-58bf23135250)
 
+Then you can switch to source code tree and build project:
+```
+cd fastnetmon/src/
+mdkir build
+cd build
+cmake ..
+```
 
+Configure build:
+```
+CC=/opt/fastnetmon-community/libraries/gcc_12_1_0/bin/gcc CXX=/opt/fastnetmon-community/libraries/gcc_12_1_0/bin/g++ /opt/fastnetmon-community/libraries/cmake_3_23_4/bin/cmake -DDO_NOT_USE_SYSTEM_LIBRARIES_FOR_BUILD=ON -DKAFKA_SUPPORT=ON -DBUILD_TESTS=ON -DCLICKHOUSE_SUPPORT=ON ..
+```
 
-
+Ruin build using all available CPUs:
+```
+make -j 
+```
