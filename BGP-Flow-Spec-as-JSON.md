@@ -1,1 +1,0 @@
-We migrated this article to our site: https://fastnetmon.com/docs-fnm-advanced/fastnetmon-advanced-flow-spec-encoding-format/ 
