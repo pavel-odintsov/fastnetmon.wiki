@@ -52,3 +52,5 @@ Ruin build using all available CPUs:
 ```
 make -j 
 ```
+
+After that you will see all binaries from FastNetMon Community product in same folder. 
