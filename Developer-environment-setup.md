@@ -33,3 +33,8 @@ dev_comm
 ```
 
 Example look: 
+![Screenshot from 2024-07-10 19-56-51](https://github.com/pavel-odintsov/fastnetmon/assets/2744166/3166d58e-99d7-44da-956e-58bf23135250)
+
+
+
+
