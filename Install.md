@@ -43,9 +43,9 @@ By default, FastNetMon will block any your host which exceed 1000 Mbits or 100.0
 To apply changes, you need to restart FastNetMon:
 ```
 sudo service fastnetmon restart
-To monitor FastNetMon’s performance you can use client:
 ```
 
+To monitor FastNetMon’s performance you can use client:
 ```
 fastnetmon_client
 ```
