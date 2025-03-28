@@ -10,14 +10,14 @@ Supported Linux platforms:
 
 You need to install wget tool before starting this tool.
 ```
-wget https://install.fastnetmon.com/installer -Oinstaller
+wget https://storage.googleapis.com/community-installer/installer -Oinstaller
 sudo chmod +x installer
 sudo ./installer -install_community_edition
 ```
 
 We offer official support for ARM64 platform for Ubuntu 20.04, 22.04, Debian 11, 12 and CentOS 8 and 9 and you can run installer this way:
 ```
-wget https://install.fastnetmon.com/installer_arm64 -Oinstaller
+wget https://storage.googleapis.com/community-installer/installer_arm64 -Oinstaller
 sudo chmod +x installer
 sudo ./installer -install_community_edition
 ```
@@ -72,7 +72,7 @@ After downloading the file, you need to open it and configure the ’email_notif
 
 As next step to see total traffic for your network, per network traffic and per host traffic in web interface we recommend installing Grafana, Clickhouse and dozen of predefined dashboards using this install tool:
 ```
-wget https://install.fastnetmon.com/installer -Oinstaller
+wget https://storage.googleapis.com/community-installer/installer -Oinstaller
 sudo chmod +x installer
 sudo ./installer -install_graphic_stack_community
 ```
